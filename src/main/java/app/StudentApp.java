@@ -9,11 +9,15 @@ import javafx.stage.Stage;
 import javafx.scene.control.Button;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
+import model.Student;
+import service.StudentService;
 
 public class StudentApp extends Application {
 
     @Override
     public void start(Stage stage) {
+
+        StudentService studentService = new StudentService();
 
          // Create heading
         Label heading = new Label("Student Management System");
@@ -66,6 +70,7 @@ public class StudentApp extends Application {
             String name = nameField.getText();
             String email = emailField.getText();
             String course = courseField.getText();
+            
             double marks;
 
             try {
@@ -82,19 +87,40 @@ public class StudentApp extends Application {
                 return;
             }
 
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-
-            alert.setTitle("Student Management System");
-            alert.setHeaderText("Student Name");
-            alert.setContentText(
-                "ID: " + id +
-                "Name: " + name +
-                "\nEmail: " + email +
-                "\nCourse: " + course +
-                "\nMarks: " + marks
+            Student student = new Student(
+                id,
+                name,
+                email,
+                course,
+                marks
             );
 
-            alert.showAndWait();
+            boolean added = studentService.addStudent(student);
+
+            if (added) {
+
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Success");
+                alert.setHeaderText("Student Added");
+                alert.setContentText("Student saved successfully!");
+                alert.showAndWait();
+
+                idField.clear();
+                nameField.clear();
+                emailField.clear();
+                courseField.clear();
+                marksField.clear();
+
+            } else {
+
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Error");
+                alert.setHeaderText("Unable to Add Student");
+                alert.setContentText("Student could not be added. Check the details or Student ID.");
+                alert.showAndWait();
+            }       
+
+            
         });
         
 

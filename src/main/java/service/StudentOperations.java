@@ -4,7 +4,7 @@ import model.Student;
 
 public interface StudentOperations {
 
-    void addStudent(Student student);
+    boolean addStudent(Student student);
 
     void viewStudents();
 

@@ -14,49 +14,42 @@ public class StudentService implements StudentOperations {
     
 
     // Add student
-    public void addStudent(Student student) {
+    @Override
+    public boolean addStudent(Student student) {
 
         // Check duplicate ID
         if (searchStudent(student.getId()) != null) {
-            System.out.println("Student ID already exists!");
-            return;
+            return false;
         }
 
         // Validate student details
         if (student.getName() == null || student.getName().trim().isEmpty()) {
-            System.out.println("Student name cannot be empty!");
-            return;
+            return false;
         }
 
         if (student.getEmail() == null || student.getEmail().trim().isEmpty()) {
-            System.out.println("Student email cannot be empty!");
-            return;
+            return false;
         }
 
         if (student.getCourse() == null || student.getCourse().trim().isEmpty()) {
-            System.out.println("Student course cannot be empty!");
-            return;
+            return false;
         }
 
-       if (student.getMarks() < 0 || student.getMarks() > 100) {
+        if (student.getMarks() < 0 || student.getMarks() > 100) {
             throw new IllegalArgumentException(
                 "Marks must be between 0 and 100!"
             );
         }
 
         try {
-        boolean added = studentDAO.addStudent(student);
-
-        if (added) {
-            System.out.println("Student added successfully!");
-        } else {
-            System.out.println("Failed to add student!");
-        }
+            return studentDAO.addStudent(student);
 
         } catch (java.sql.SQLException e) {
             System.out.println("Database error: " + e.getMessage());
+            return false;
         }
     }
+
 
     // View all students
    @Override
