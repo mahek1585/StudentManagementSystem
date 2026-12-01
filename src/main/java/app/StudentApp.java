@@ -2,31 +2,54 @@
 package app;
 
 import javafx.application.Application;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 import javafx.scene.control.Button;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.VBox;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.stage.Stage;
+
 import model.Student;
 import service.StudentService;
 
+import java.sql.SQLException;
+import java.util.List;
+
 public class StudentApp extends Application {
+
+    private StudentService studentService = new StudentService();
+
+    private TableView<Student> studentTable = new TableView<>();
 
     @Override
     public void start(Stage stage) {
 
-        StudentService studentService = new StudentService();
+        // ==============================
+        // HEADER
+        // ==============================
 
-         // Create heading
-        Label heading = new Label("Student Management System");
-        heading.setStyle(
-            "-fx-font-size: 26px;" +
-            "-fx-font-weight: bold;"
-        );
+        Label heading = new Label("EduManage");
+        heading.getStyleClass().add("heading");
 
-        Button addButton = new Button("Add Student");
+        Label subtitle = new Label("STUDENT MANAGEMENT SYSTEM");
+        subtitle.getStyleClass().add("subtitle");
+
+        VBox header = new VBox(5);
+        header.getStyleClass().add("header");
+        header.getChildren().addAll(heading, subtitle);
+
+
+        // ==============================
+        // FORM FIELDS
+        // ==============================
 
         Label idLabel = new Label("Student ID:");
         TextField idField = new TextField();
@@ -36,18 +59,41 @@ public class StudentApp extends Application {
         TextField nameField = new TextField();
         nameField.setPromptText("Enter student name");
 
-        Label emailLabel = new Label("Student Email");
+        Label emailLabel = new Label("Student Email:");
         TextField emailField = new TextField();
         emailField.setPromptText("Enter student email");
 
-        Label courseLabel = new Label("Student Course");
+        Label courseLabel = new Label("Student Course:");
         TextField courseField = new TextField();
         courseField.setPromptText("Enter student course");
 
-        Label marksLabel = new Label("Student Marks");
+        Label marksLabel = new Label("Student Marks:");
         TextField marksField = new TextField();
         marksField.setPromptText("Enter student marks");
 
+
+        // Apply CSS classes to fields
+
+        idLabel.getStyleClass().add("field-label");
+        nameLabel.getStyleClass().add("field-label");
+        emailLabel.getStyleClass().add("field-label");
+        courseLabel.getStyleClass().add("field-label");
+        marksLabel.getStyleClass().add("field-label");
+
+        idField.getStyleClass().add("text-field");
+        nameField.getStyleClass().add("text-field");
+        emailField.getStyleClass().add("text-field");
+        courseField.getStyleClass().add("text-field");
+        marksField.getStyleClass().add("text-field");
+
+
+        // ==============================
+        // ADD BUTTON
+        // ==============================
+
+        Button addButton = new Button("Add Student");
+        addButton.getStyleClass().add("primary-button");
+        addButton.setMaxWidth(Double.MAX_VALUE);
 
         addButton.setOnAction(event -> {
 
@@ -58,19 +104,15 @@ public class StudentApp extends Application {
 
             } catch (NumberFormatException e) {
 
-                Alert errorAlert = new Alert(Alert.AlertType.ERROR);
-                errorAlert.setTitle("Invalid Student ID");
-                errorAlert.setHeaderText("Invalid Input");
-                errorAlert.setContentText("Please enter a valid numeric Student ID.");
+                showAlert(
+                    Alert.AlertType.ERROR,
+                    "Invalid Student ID",
+                    "Please enter a valid numeric Student ID."
+                );
 
-                errorAlert.showAndWait();
                 return;
             }
 
-            String name = nameField.getText();
-            String email = emailField.getText();
-            String course = courseField.getText();
-            
             double marks;
 
             try {
@@ -78,14 +120,18 @@ public class StudentApp extends Application {
 
             } catch (NumberFormatException e) {
 
-                Alert errorAlert = new Alert(Alert.AlertType.ERROR);
-                errorAlert.setTitle("Invalid Marks");
-                errorAlert.setHeaderText("Invalid Input");
-                errorAlert.setContentText("Please enter valid numeric marks.");
+                showAlert(
+                    Alert.AlertType.ERROR,
+                    "Invalid Marks",
+                    "Please enter valid numeric marks."
+                );
 
-                errorAlert.showAndWait();
                 return;
             }
+
+            String name = nameField.getText();
+            String email = emailField.getText();
+            String course = courseField.getText();
 
             Student student = new Student(
                 id,
@@ -95,47 +141,240 @@ public class StudentApp extends Application {
                 marks
             );
 
-            boolean added = studentService.addStudent(student);
+            try {
 
-            if (added) {
+                boolean added = studentService.addStudent(student);
 
-                Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Success");
-                alert.setHeaderText("Student Added");
-                alert.setContentText("Student saved successfully!");
-                alert.showAndWait();
+                if (added) {
 
-                idField.clear();
-                nameField.clear();
-                emailField.clear();
-                courseField.clear();
-                marksField.clear();
+                    showAlert(
+                        Alert.AlertType.INFORMATION,
+                        "Success",
+                        "Student saved successfully!"
+                    );
 
-            } else {
+                    // Clear form fields
+                    idField.clear();
+                    nameField.clear();
+                    emailField.clear();
+                    courseField.clear();
+                    marksField.clear();
 
-                Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Error");
-                alert.setHeaderText("Unable to Add Student");
-                alert.setContentText("Student could not be added. Check the details or Student ID.");
-                alert.showAndWait();
-            }       
+                    // Refresh table
+                    loadStudents();
 
-            
+                } else {
+
+                    showAlert(
+                        Alert.AlertType.ERROR,
+                        "Unable to Add Student",
+                        "Check the details or Student ID."
+                    );
+                }
+
+            } catch (IllegalArgumentException e) {
+
+                showAlert(
+                    Alert.AlertType.ERROR,
+                    "Invalid Student Details",
+                    e.getMessage()
+                );
+            }
+
         });
-        
 
-        // Create vertical layout
-        VBox root = new VBox();
-        root.getChildren().addAll(heading,  idLabel, idField, nameLabel, nameField, emailLabel, emailField, courseLabel, courseField, marksLabel, marksField, addButton);
-        
-        // Create scene
-        Scene scene = new Scene(root, 800, 500);
 
-        stage.setTitle("Student Management System");
+        // ==============================
+        // STUDENT TABLE
+        // ==============================
+
+        TableColumn<Student, Integer> idColumn =
+            new TableColumn<>("ID");
+
+        idColumn.setCellValueFactory(
+            new PropertyValueFactory<>("id")
+        );
+
+        TableColumn<Student, String> nameColumn =
+            new TableColumn<>("Name");
+
+        nameColumn.setCellValueFactory(
+            new PropertyValueFactory<>("name")
+        );
+
+        TableColumn<Student, String> emailColumn =
+            new TableColumn<>("Email");
+
+        emailColumn.setCellValueFactory(
+            new PropertyValueFactory<>("email")
+        );
+
+        TableColumn<Student, String> courseColumn =
+            new TableColumn<>("Course");
+
+        courseColumn.setCellValueFactory(
+            new PropertyValueFactory<>("course")
+        );
+
+        TableColumn<Student, Double> marksColumn =
+            new TableColumn<>("Marks");
+
+        marksColumn.setCellValueFactory(
+            new PropertyValueFactory<>("marks")
+        );
+
+        studentTable.getColumns().addAll(
+            idColumn,
+            nameColumn,
+            emailColumn,
+            courseColumn,
+            marksColumn
+        );
+
+        studentTable.setPrefHeight(450);
+        studentTable.setColumnResizePolicy(
+            TableView.CONSTRAINED_RESIZE_POLICY
+        );
+
+
+        // ==============================
+        // LOAD DATABASE RECORDS
+        // ==============================
+
+        loadStudents();
+
+
+        // ==============================
+        // FORM CARD
+        // ==============================
+
+        VBox formCard = new VBox(10);
+        formCard.getStyleClass().add("form-card");
+
+        Label formTitle = new Label("Add New Student");
+        formTitle.getStyleClass().add("section-title");
+
+        formCard.getChildren().addAll(
+            formTitle,
+            idLabel, idField,
+            nameLabel, nameField,
+            emailLabel, emailField,
+            courseLabel, courseField,
+            marksLabel, marksField,
+            addButton
+        );
+
+
+        // ==============================
+        // RECORDS CARD
+        // ==============================
+
+        VBox recordsCard = new VBox(15);
+        recordsCard.getStyleClass().add("form-card");
+
+        Label recordsTitle = new Label("Student Records");
+        recordsTitle.getStyleClass().add("section-title");
+
+        recordsCard.getChildren().addAll(
+            recordsTitle,
+            studentTable
+        );
+
+
+        // ==============================
+        // MAIN CONTENT
+        // ==============================
+
+        HBox mainContent = new HBox(20);
+
+        mainContent.getChildren().addAll(
+            formCard,
+            recordsCard
+        );
+
+        formCard.setPrefWidth(350);
+        recordsCard.setPrefWidth(650);
+
+        HBox.setHgrow(recordsCard, Priority.ALWAYS);
+
+
+        // ==============================
+        // ROOT LAYOUT
+        // ==============================
+
+        VBox root = new VBox(20);
+
+        root.setPadding(new javafx.geometry.Insets(25));
+        root.setFillWidth(true);
+
+        root.getChildren().addAll(
+            header,
+            mainContent
+        );
+
+
+        // ==============================
+        // SCENE
+        // ==============================
+
+        Scene scene = new Scene(root, 1100, 750);
+
+        scene.getStylesheets().add(
+            getClass().getResource("/styles.css").toExternalForm()
+        );
+
+        stage.setTitle("EduManage - Student Management System");
         stage.setScene(scene);
         stage.show();
 
     }
+
+
+    // ==============================
+    // LOAD STUDENTS METHOD
+    // ==============================
+
+    private void loadStudents() {
+
+        try {
+
+            List<Student> students = studentService.getAllStudents();
+
+            ObservableList<Student> studentList =
+                FXCollections.observableArrayList(students);
+
+            studentTable.setItems(studentList);
+
+        } catch (SQLException e) {
+
+            showAlert(
+                Alert.AlertType.ERROR,
+                "Database Error",
+                "Unable to load students: " + e.getMessage()
+            );
+        }
+    }
+
+
+    // ==============================
+    // ALERT METHOD
+    // ==============================
+
+    private void showAlert(
+        Alert.AlertType type,
+        String title,
+        String message
+    ) {
+
+        Alert alert = new Alert(type);
+
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+
+        alert.showAndWait();
+    }
+
 
     public static void main(String[] args) {
         launch(args);

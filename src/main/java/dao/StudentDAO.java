@@ -12,6 +12,13 @@ import util.DBConnection;
 import java.util.ArrayList;
 import java.util.List;
 
+import javafx.scene.control.TableView;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import java.util.List;
+
 public class StudentDAO {
 
         private Student mapStudent(ResultSet resultSet) throws SQLException {

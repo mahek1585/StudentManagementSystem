@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import model.Student;
 import java.util.Comparator;
 import dao.StudentDAO;
+import java.util.List;
 
 public class StudentService implements StudentOperations {
 
@@ -48,6 +49,10 @@ public class StudentService implements StudentOperations {
             System.out.println("Database error: " + e.getMessage());
             return false;
         }
+    }
+    
+    public List<Student> getAllStudents() throws java.sql.SQLException {
+        return studentDAO.getAllStudents();
     }
 
 
