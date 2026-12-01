@@ -183,6 +183,61 @@ public class StudentApp extends Application {
 
         });
 
+        // SEARCH STUDENT
+        TextField searchField = new TextField();
+        searchField.setPromptText("Enter Student ID to search");
+        searchField.getStyleClass().add("text-field");
+
+        Button searchButton = new Button("Search");
+        searchButton.getStyleClass().add("primary-button");
+
+        Button showAllButton = new Button("Show All");
+        showAllButton.getStyleClass().add("primary-button");
+
+        HBox searchBox = new HBox(10);
+        searchBox.getChildren().addAll(
+            searchField,
+            searchButton,
+            showAllButton
+        );
+
+        searchButton.setOnAction(event -> {
+
+            try {
+                int id = Integer.parseInt(searchField.getText().trim());
+
+                Student student = studentService.searchStudent(id);
+
+                if (student != null) {
+
+                    ObservableList<Student> result =
+                        FXCollections.observableArrayList(student);
+
+                    studentTable.setItems(result);
+
+                } else {
+
+                    showAlert(
+                        Alert.AlertType.INFORMATION,
+                        "Student Not Found",
+                        "No student found with ID: " + id
+                    );
+                }
+
+            } catch (NumberFormatException e) {
+
+                showAlert(
+                    Alert.AlertType.ERROR,
+                    "Invalid ID",
+                    "Please enter a valid numeric Student ID."
+                );
+            }
+        });
+
+        showAllButton.setOnAction(event -> {
+            searchField.clear();
+            loadStudents();
+        });
 
         // ==============================
         // STUDENT TABLE
@@ -277,9 +332,11 @@ public class StudentApp extends Application {
 
         recordsCard.getChildren().addAll(
             recordsTitle,
+            searchBox,
             studentTable
         );
 
+        
 
         // ==============================
         // MAIN CONTENT
