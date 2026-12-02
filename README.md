@@ -1,59 +1,74 @@
+# EduManage – Student Management System
 
-# Student Management System
-
-A Java-based Student Management System built using Core Java, JDBC, MySQL, and Maven.
+A Java-based Student Management System built using Core Java, JavaFX, JDBC, MySQL, and Maven.
 
 ## Features
 
 - Add new students
-- View all students
-- Search students by ID and name
+- View all student records
+- Search students by ID
 - Update student details
-- Delete student records
-- Sort students by name, marks, and ID
+- Delete student records with confirmation
+- Automatically populate form fields when selecting a table row
+- Clear form functionality
 - Input validation and exception handling
-- Database integration using JDBC
+- MySQL database integration using JDBC
+- Attractive JavaFX graphical user interface
 
 ## Technologies Used
 
-- Java
+- Java 27
+- JavaFX
 - MySQL
 - JDBC
 - Maven
 - JUnit 5
+- CSS
 
 ## Project Architecture
 
-- Main: Application entry point
-- Model: Student and Person classes
-- DAO: Database operations
-- Service: Business logic
-- Util: Database connection and helper classes
+- **App:** JavaFX application and user interface
+- **Model:** Student and Person classes
+- **DAO:** Database operations
+- **Service:** Business logic and validation
+- **Util:** Database connection and helper classes
+- **Resources:** CSS styling
 
-## Database
+## Database Configuration
 
-Database Name: student_management_system
+Database Name: `student_management_system`
 
 Database: MySQL
 
-Credentials are configured using Windows Environment Variables.
+Configure database credentials using Windows Environment Variables:
 
-## Run the Project
+- `DB_USERNAME`
+- `DB_PASSWORD`
 
-Run tests:
+## How to Run
+
+Clone the repository and open the project directory.
+
+Run the JavaFX application:
+
+```bash
+mvn clean javafx:run
+```
+
+Run automated tests:
 
 ```bash
 mvn clean test
 ```
 
-Run the application:
-
-```bash
-mvn exec:java "-Dexec.mainClass=Main"
-```
-
 ## Testing
 
-Automated tests are written using JUnit 5.
+Automated tests are implemented using JUnit 5.
 
-Latest test result: 19 tests passed successfully.
+Latest test result:
+
+**19 tests passed successfully.**
+
+## Author
+
+Mahek Shaikh
