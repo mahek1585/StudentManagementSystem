@@ -38,7 +38,7 @@ public class StudentDAOTest {
 
         assertTrue(result);
 
-        Student savedStudent = studentDAO.searchStudentById(999);
+        Student savedStudent = studentDAO.searchStudentById(900001);
 
         assertNotNull(savedStudent);
         assertEquals("JUnit Test", savedStudent.getName());
@@ -65,10 +65,10 @@ public class StudentDAOTest {
 
         studentDAO.addStudent(student);
 
-        Student savedStudent = studentDAO.searchStudentById(101);
+        Student savedStudent = studentDAO.searchStudentById(900001);
 
         assertNotNull(savedStudent);
-        assertEquals(101, savedStudent.getId());
+        assertEquals(900001, savedStudent.getId());
         assertEquals("Search Test", savedStudent.getName());
     }
 
@@ -97,7 +97,7 @@ void testUpdateStudent() throws SQLException {
 
     assertTrue(result);
 
-    Student savedStudent = studentDAO.searchStudentById(102);
+    Student savedStudent = studentDAO.searchStudentById(900002);
 
     assertEquals("Updated Name", savedStudent.getName());
     assertEquals("updated@test.com", savedStudent.getEmail());
