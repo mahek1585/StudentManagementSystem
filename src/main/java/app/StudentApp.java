@@ -95,6 +95,10 @@ public class StudentApp extends Application {
         addButton.getStyleClass().add("primary-button");
         addButton.setMaxWidth(Double.MAX_VALUE);
 
+        Button updateButton = new Button("Update Student");
+        updateButton.getStyleClass().add("primary-button");
+        updateButton.setMaxWidth(Double.MAX_VALUE);
+
         addButton.setOnAction(event -> {
 
             int id;
@@ -210,6 +214,12 @@ public class StudentApp extends Application {
 
                 if (student != null) {
 
+                    idField.setText(String.valueOf(student.getId()));
+                    nameField.setText(student.getName());
+                    emailField.setText(student.getEmail());
+                    courseField.setText(student.getCourse());
+                    marksField.setText(String.valueOf(student.getMarks()));
+
                     ObservableList<Student> result =
                         FXCollections.observableArrayList(student);
 
@@ -237,6 +247,50 @@ public class StudentApp extends Application {
         showAllButton.setOnAction(event -> {
             searchField.clear();
             loadStudents();
+        });
+
+        updateButton.setOnAction(event -> {
+
+            try {
+                int id = Integer.parseInt(idField.getText().trim());
+
+                double marks = Double.parseDouble(marksField.getText().trim());
+
+                boolean updated = studentService.updateStudent(
+                    id,
+                    nameField.getText(),
+                    emailField.getText(),
+                    courseField.getText(),
+                    marks
+                );
+
+                if (updated) {
+
+                    showAlert(
+                        Alert.AlertType.INFORMATION,
+                        "Success",
+                        "Student updated successfully!"
+                    );
+
+                    loadStudents();
+
+                } else {
+
+                    showAlert(
+                        Alert.AlertType.ERROR,
+                        "Update Failed",
+                        "Unable to update student. Please check the details."
+                    );
+                }
+
+            } catch (NumberFormatException e) {
+
+                showAlert(
+                    Alert.AlertType.ERROR,
+                    "Invalid Input",
+                    "Please enter valid Student ID and Marks."
+                );
+            }
         });
 
         // ==============================
@@ -316,7 +370,7 @@ public class StudentApp extends Application {
             emailLabel, emailField,
             courseLabel, courseField,
             marksLabel, marksField,
-            addButton
+            addButton,  updateButton
         );
 
 

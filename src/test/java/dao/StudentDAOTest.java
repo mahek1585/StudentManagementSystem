@@ -14,20 +14,20 @@ public class StudentDAOTest {
 
     private final StudentDAO studentDAO = new StudentDAO();
 
-   @AfterEach
+    @AfterEach
     void cleanup() throws SQLException {
 
-        studentDAO.deleteStudent(999);
-        studentDAO.deleteStudent(101);
-        studentDAO.deleteStudent(102);
-        studentDAO.deleteStudent(103);
+        studentDAO.deleteStudent(900001);
+        studentDAO.deleteStudent(900002);
+        studentDAO.deleteStudent(900003);
+        studentDAO.deleteStudent(900004);
     }
 
     @Test
     void testAddStudent() throws SQLException {
 
         Student student = new Student(
-                999,
+                900001,
                 "JUnit Test",
                 "junit@test.com",
                 "Java",
@@ -56,7 +56,7 @@ public class StudentDAOTest {
     void testSearchStudentById() throws SQLException {
 
         Student student = new Student(
-                101,
+                900001,
                 "Search Test",
                 "search@test.com",
                 "Java",
@@ -76,7 +76,7 @@ public class StudentDAOTest {
 void testUpdateStudent() throws SQLException {
 
     Student student = new Student(
-            102,
+           900002,
             "Update Test",
             "update@test.com",
             "Java",
@@ -86,7 +86,7 @@ void testUpdateStudent() throws SQLException {
     studentDAO.addStudent(student);
 
     Student updatedStudent = new Student(
-            102,
+            900002,
             "Updated Name",
             "updated@test.com",
             "Java Full Stack",
@@ -108,7 +108,7 @@ void testUpdateStudent() throws SQLException {
 void testDeleteStudent() throws SQLException {
 
     Student student = new Student(
-            103,
+            900003,
             "Delete Test",
             "delete@test.com",
             "Java",
@@ -117,11 +117,11 @@ void testDeleteStudent() throws SQLException {
 
     studentDAO.addStudent(student);
 
-    boolean result = studentDAO.deleteStudent(103);
+    boolean result = studentDAO.deleteStudent(900003);
 
     assertTrue(result);
 
-    Student deletedStudent = studentDAO.searchStudentById(103);
+    Student deletedStudent = studentDAO.searchStudentById(900003);
 
     assertNull(deletedStudent);
 }
