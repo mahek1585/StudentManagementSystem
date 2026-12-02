@@ -102,6 +102,10 @@ public class StudentApp extends Application {
         deleteButton.getStyleClass().add("delete-button");
         deleteButton.setMaxWidth(Double.MAX_VALUE);
 
+        Button clearButton = new Button("Clear Form");
+        clearButton.getStyleClass().add("clear-button");
+        clearButton.setMaxWidth(Double.MAX_VALUE);
+
         addButton.setOnAction(event -> {
 
             int id;
@@ -361,6 +365,18 @@ public class StudentApp extends Application {
             });
         });
 
+        clearButton.setOnAction(event -> {
+
+            idField.clear();
+            nameField.clear();
+            emailField.clear();
+            courseField.clear();
+            marksField.clear();
+
+            studentTable.getSelectionModel().clearSelection();
+
+        });
+
         // ==============================
         // STUDENT TABLE
         // ==============================
@@ -452,7 +468,7 @@ public class StudentApp extends Application {
             emailLabel, emailField,
             courseLabel, courseField,
             marksLabel, marksField,
-            addButton,  updateButton, deleteButton
+            addButton,  updateButton, deleteButton, clearButton
         );
 
 

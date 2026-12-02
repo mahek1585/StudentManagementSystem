@@ -80,3 +80,17 @@
 .delete-button:hover {
     -fx-background-color: #B91C1C;
 }
+
+.clear-button {
+    -fx-background-color: #64748B;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 11px 22px;
+    -fx-background-radius: 7px;
+    -fx-cursor: hand;
+}
+
+.clear-button:hover {
+    -fx-background-color: #475569;
+}
