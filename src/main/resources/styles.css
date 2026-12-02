@@ -66,3 +66,17 @@
 .primary-button:hover {
     -fx-background-color: #1D4ED8;
 }
+
+.delete-button {
+    -fx-background-color: #DC2626;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 11px 22px;
+    -fx-background-radius: 7px;
+    -fx-cursor: hand;
+}
+
+.delete-button:hover {
+    -fx-background-color: #B91C1C;
+}

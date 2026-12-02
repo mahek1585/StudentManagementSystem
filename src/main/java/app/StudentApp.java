@@ -1,4 +1,3 @@
-
 package app;
 
 import javafx.application.Application;
@@ -98,6 +97,10 @@ public class StudentApp extends Application {
         Button updateButton = new Button("Update Student");
         updateButton.getStyleClass().add("primary-button");
         updateButton.setMaxWidth(Double.MAX_VALUE);
+
+        Button deleteButton = new Button("Delete Student");
+        deleteButton.getStyleClass().add("delete-button");
+        deleteButton.setMaxWidth(Double.MAX_VALUE);
 
         addButton.setOnAction(event -> {
 
@@ -293,6 +296,71 @@ public class StudentApp extends Application {
             }
         });
 
+        deleteButton.setOnAction(event -> {
+
+            Student selectedStudent = studentTable.getSelectionModel().getSelectedItem();
+
+            if (selectedStudent == null) {
+
+                showAlert(
+                    Alert.AlertType.WARNING,
+                    "No Student Selected",
+                    "Please select a student from the table first."
+                );
+
+                return;
+            }
+
+            Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
+
+            confirmation.setTitle("Confirm Delete");
+            confirmation.setHeaderText("Delete Student");
+            confirmation.setContentText(
+                "Are you sure you want to delete "
+                + selectedStudent.getName() + "?"
+            );
+
+            confirmation.showAndWait().ifPresent(response -> {
+
+                if (response == javafx.scene.control.ButtonType.OK) {
+
+                    try {
+
+                        boolean deleted = studentService.deleteStudent(
+                            selectedStudent.getId()
+                        );
+
+                        if (deleted) {
+
+                            showAlert(
+                                Alert.AlertType.INFORMATION,
+                                "Success",
+                                "Student deleted successfully!"
+                            );
+
+                            loadStudents();
+
+                        } else {
+
+                            showAlert(
+                                Alert.AlertType.ERROR,
+                                "Delete Failed",
+                                "Unable to delete student."
+                            );
+                        }
+
+                    } catch (Exception e) {
+
+                        showAlert(
+                            Alert.AlertType.ERROR,
+                            "Database Error",
+                            e.getMessage()
+                        );
+                    }
+                }
+            });
+        });
+
         // ==============================
         // STUDENT TABLE
         // ==============================
@@ -370,7 +438,7 @@ public class StudentApp extends Application {
             emailLabel, emailField,
             courseLabel, courseField,
             marksLabel, marksField,
-            addButton,  updateButton
+            addButton,  updateButton, deleteButton
         );
 
 
