@@ -408,6 +408,20 @@ public class StudentApp extends Application {
             marksColumn
         );
 
+        studentTable.getSelectionModel()
+        .selectedItemProperty()
+        .addListener((observable, oldValue, newValue) -> {
+
+            if (newValue != null) {
+
+                idField.setText(String.valueOf(newValue.getId()));
+                nameField.setText(newValue.getName());
+                emailField.setText(newValue.getEmail());
+                courseField.setText(newValue.getCourse());
+                marksField.setText(String.valueOf(newValue.getMarks()));
+            }
+        });
+
         studentTable.setPrefHeight(450);
         studentTable.setColumnResizePolicy(
             TableView.CONSTRAINED_RESIZE_POLICY
