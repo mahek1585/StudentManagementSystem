@@ -72,3 +72,8 @@ Latest test result:
 ## Author
 
 Mahek Shaikh
+
+## Application Screenshots
+
+### Dashboard
+![EduManage Dashboard](screenshots/dashboard.png)
